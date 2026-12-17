@@ -1,0 +1,39 @@
+Runtime only. Supply the listed assets before running.
+SD15 V12 Packed | Windows x64 | SM120a
+Extract the whole folder to a short, writable path such as C:\AI\SD15.
+Use a compatible SM120a NVIDIA GPU. Developed on RTX 5060 Laptop 8 GB.
+Install a compatible NVIDIA driver and CUDA Toolkit 13.x with cuBLAS.
+The directory containing cublasLt64_13.dll must be on PATH. No Python needed.
+
+Double-click CAR_BENCH.cmd for the 512x512, eight-step, seed 42 car test.
+Read the wall_to_rgb median in ms. FPS = 1000 / median ms.
+Look in standalone_cpp_v12\output for the PNG. Running again replaces car.png.
+Double-click START.cmd to enter prompts. Type :quit to leave.
+Both launchers select packed MXFP4, two guided steps, Sparge and FP8 DWD.
+ToMe, DeepCache and implicit convolution are off. Performance varies by GPU.
+The included tuning cache is from a 5060 Laptop. If needed, rename the cache
+before launching to allow local tuning.
+
+Optional source rebuild
+Install Visual Studio C++ x64 tools, Windows SDK and CUDA 13.x with nvcc.
+From PowerShell in standalone_cpp_v12 run .\build_exe.ps1 -Rebuild
+Then run .\bench_car.ps1 -ImplicitTile 0 -Repeat 9
+The executable predates the optional experimental Wide64 source change.
+Rebuild if you want that option. No offline Test 7 pack is needed for packed.
+The V11 comparison requires a separate V11 installation.
+
+Required assets relative to the extracted folder
+Use the matching MACaQ A4W4 export and DWD head. A stock SD1.5 model won't work.
+unet\model.safetensors  SHA256 d8fb4adee75a15ab0c20b4075351c30508684278674b3f9601e80880627d4e98
+textencoder\model.safetensors  SHA256 ec209fba1d11460234f1ab2367949da064c62bedcffb4b56e4d8c397a9fabecd
+DWDhead\sd15_dwd_l4_ema.safetensors  SHA256 2841665f833f1d8b5f1a34670ab78e40ee4a24947daa90f69c6be2ff361c51a8
+tokenizer\merges.txt  SHA256 9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a
+tokenizer\vocab.json  SHA256 e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349
+tokenizer\tokenizer_config.json  SHA256 c19f835a5e93d299b21dfee61c8f6a7cd06f5d83c8e828c013c25d2f36b47ccf
+tokenizer\special_tokens_map.json  SHA256 c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac
+Source model: Realism by Stable Yogi SD1.5 V9 LCM
+https://civitai.com/models/166609/realism-by-stable-yogi-pony?modelVersionId=1235013
+https://huggingface.co/Stableyogi/Realism-Pony-Checkpoints
+MACaQ reference: https://github.com/huawei-csl/MACaQ
+CUTLASS terms: runtime/sm120/third_party/cutlass/LICENSE.txt
+Only use or distribute assets where authorized. No additional rights granted.
